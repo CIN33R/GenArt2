@@ -11,7 +11,9 @@ public class MainWindow extends JPanel {
     private final int WINDOW_WIDTH = 720;
     private final int WINDOW_HEIGHT = 720;
 
-    private final int NUM_PARTICLES = 1000;
+    private final int NUM_PARTICLES = 10;
+
+    private final int SPAWN_DISTANCE = 40;
 
 //    Particle p;
 
@@ -72,7 +74,32 @@ public class MainWindow extends JPanel {
 
     public void update() {
         for(Particle pTemp: particles) {
-           pTemp.updateParticle();
+           pTemp.linearMotion();
         }
+    }
+
+    private boolean isTouching(Particle a, Particle b) {
+        // difference between the two centers
+        double deltaX = a.getCenterX() - b.getCenterX();
+        double deltaY = a.getCenterY() - b.getCenterY();
+
+        // distance between centers squared
+        double distanceBetweenCentersSquared = deltaX * deltaX * deltaY * deltaY;
+
+        // sum of both particle radii
+        double combinedRadius = a.getRadius() + b.getRadius();
+
+        // if distance between centers is less than or equal to
+        // combined radius, the particles are touching or overlapping
+        return distanceBetweenCentersSquared <= combinedRadius * combinedRadius;
+    }
+
+    private Particle spawnParticleNear(Particle a, Particle b) {
+        // midpoint between the centers of the two particles
+        double collisionMidpointX = (a.getCenterX() + b.getCenterX()) / 2.0;
+        double collisionMidpointY = (a.getCenterY() + b.getCenterY()) / 2.0;
+
+        // random offset to spread out particles
+        
     }
 }
